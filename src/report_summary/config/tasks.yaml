@@ -1,0 +1,31 @@
+report_generation_task:
+  description: >
+    You will receive topic: {topic}.
+    Generate a structured report based on it.
+    Convert it into a structured, professional report.
+    Identify key insights and organize information clearly.
+    Identify key insights, organize information into logical sections, and ensure clarity and coherence.
+    The output should be suitable for decision-making or technical review, without adding external assumptions.
+  expected_output: >
+    A structured report containing:
+    - Title
+    - Summary
+    - Key Insights (bullet points)
+    - Detailed Analysis (sectioned explanation)
+    - Conclusion or Outcome
+  agent: report_generator
+
+report_summarization_task:
+  description: >
+    Analyze the report generated in the previous task and produce a concise summary.
+    Remove redundancy, compress information, and maintain semantic meaning.
+
+  expected_output: >
+    A clean summary including:
+    - One-paragraph executive summary
+    - Key points (bullet list)
+
+  agent: report_summarizer
+
+  context:
+    - report_generation_task
